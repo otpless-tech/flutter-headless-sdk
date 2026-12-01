@@ -216,4 +216,33 @@ void main() {
           .handlePlatformMessage(channel.name, message, (_) {});
     });
   });
+
+  group('cleanup', () {
+    const channel = MethodChannel('otpless_headless_flutter');
+    final List<MethodCall> log = <MethodCall>[];
+
+    setUp(() {
+      log.clear();
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (MethodCall call) async {
+        log.add(call);
+        return null;
+      });
+    });
+
+    tearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+    });
+
+    // Unlike the Android-only APIs, cleanup is not platform-guarded, so it
+    // reaches the channel even on the host VM.
+    test('sends "cleanup" with no arguments', () async {
+      await Otpless().cleanup();
+
+      expect(log, hasLength(1));
+      expect(log.single.method, 'cleanup');
+      expect(log.single.arguments, isNull);
+    });
+  });
 }

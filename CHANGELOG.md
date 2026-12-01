@@ -1,3 +1,12 @@
+## 3.4.0 (1st December 2026)
+### Features
+- **`cleanup()`.** New `Otpless().cleanup()` bridges the native SDKs' cleanup on both platforms (`OtplessSDK.cleanup()` on Android, `Otpless.shared.cleanup()` on iOS) and cancels any authentication request still running in the plugin. The returned `Future` completes once the native side has finished. The Android bridge already handled the call but never replied, so it now completes the method-channel result instead of leaving the `Future` pending.
+
+### Changes
+- The wrapper-attribution token follows the bump: telemetry now reports `flutter-android-3.4.0` / `flutter-ios-3.4.0`.
+
+No native SDK version changes. No breaking Dart API changes: `cleanup()` is additive.
+
 ## 3.3.0 (18th November 2026)
 ### Changes
 - Android: bump `otpless-headless-sdk` `2.3.0` → `2.4.0`. No public API change; the bridge compiles as-is. What changes for your app:

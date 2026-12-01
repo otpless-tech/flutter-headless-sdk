@@ -217,4 +217,8 @@ class MethodChannelOtplessFlutter extends OtplessFlutterPlatform {
     await methodChannel.invokeMethod(
         "setSimBindingMonitorCallback", {'enabled': callback != null});
   }
+
+  Future<void> cleanup() async {
+    await methodChannel.invokeMethod("cleanup");
+  }
 }
