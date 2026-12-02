@@ -142,4 +142,8 @@ class Otpless {
       OtplessSimBindingMonitorCallback? callback) async {
     return _otplessChannel.setSimBindingMonitorCallback(callback);
   }
+
+  Future<void> cleanup() async {
+    await _otplessChannel.cleanup();
+  }
 }

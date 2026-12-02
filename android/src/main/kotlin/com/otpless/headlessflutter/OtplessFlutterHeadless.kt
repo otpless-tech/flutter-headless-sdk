@@ -136,6 +136,7 @@ class OtplessFlutterHeadless : FlutterPlugin, MethodCallHandler, ActivityAware, 
             "cleanup" -> {
                 otplessJob?.cancel()
                 OtplessSDK.cleanup()
+                result.success(null)
             }
 
             "setDevLogging" -> {

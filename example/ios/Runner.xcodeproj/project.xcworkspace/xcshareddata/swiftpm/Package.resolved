@@ -5,8 +5,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/otpless-tech/otpless-event-io-ios.git",
       "state" : {
-        "revision" : "73a40cfc05550da4e85373c0ecbe93a2529954a7",
-        "version" : "1.0.0"
+        "revision" : "5e28c3baf5212705289281cb8f85aef8073a8240",
+        "version" : "1.0.1"
       }
     },
     {

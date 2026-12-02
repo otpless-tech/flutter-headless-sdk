@@ -1,3 +1,12 @@
+## 3.4.0 (1st December 2026)
+### Features
+- **`cleanup()`.** New `Otpless().cleanup()` bridges the native SDKs' cleanup on both platforms (`OtplessSDK.cleanup()` on Android, `Otpless.shared.cleanup()` on iOS) and cancels any authentication request still running in the plugin. The returned `Future` completes once the native side has finished. The Android bridge already handled the call but never replied, so it now completes the method-channel result instead of leaving the `Future` pending.
+
+### Changes
+- The wrapper-attribution token follows the bump: telemetry now reports `flutter-android-3.4.0` / `flutter-ios-3.4.0`.
+
+No native SDK version changes. No breaking Dart API changes: `cleanup()` is additive.
+
 ## 3.3.1 (27th November 2026)
 ### Fixes
 - **iOS: response callbacks lost in apps with more than one Flutter engine.** The plugin kept its method channel in a process-wide singleton, so every engine that registered the plugin (for example a background or add-to-app engine) replaced it. SDK responses such as `ONETAP` were then sent to the last engine to register, which has no OTPLESS callback handler, and were dropped with "method not implemented", even though authentication had succeeded natively. Each plugin instance now sends responses through its own engine's channel, and `start` / `startOnetap` rebind the native response delegate, so responses go to the engine that started the request. Android was not affected.

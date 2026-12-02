@@ -199,6 +199,15 @@ class _MyAppState extends State<MyApp> {
     });
   }
 
+  Future<void> cleanupSdk() async {
+    final stopwatch = Stopwatch()..start();
+    await _otplessHeadlessPlugin.cleanup();
+    setState(() {
+      _dataResponse =
+          "cleanup completed in ${stopwatch.elapsedMilliseconds} ms\n\n$_dataResponse";
+    });
+  }
+
   void onHeadlessResult(dynamic result) {
     if (result['responseType'] == 'SDK_READY' && result['statusCode'] == 200) {
       initTrueCaller();
@@ -432,6 +441,11 @@ class _MyAppState extends State<MyApp> {
                   CupertinoButton.tinted(
                     onPressed: spawnSecondaryEngine,
                     child: const Text("Spawn 2nd engine (re-register plugin)"),
+                  ),
+                  const SizedBox(height: 16),
+                  CupertinoButton.tinted(
+                    onPressed: cleanupSdk,
+                    child: const Text("Cleanup"),
                   ),
                   const SizedBox(height: 16),
                   // response view

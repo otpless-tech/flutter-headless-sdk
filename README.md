@@ -31,6 +31,7 @@ The underlying native SDKs (`otpless-headless-sdk 2.4.0`, `OtplessBM/Core 3.1.1`
 
 | Plugin | Android `otpless-headless-sdk` | iOS `OtplessBM/Core` |
 |---|---|---|
+| 3.4.0 | 2.4.0 | 3.1.1 |
 | 3.3.1 | 2.4.0 | 3.1.1 |
 | 3.3.0 | 2.4.0 | 3.1.1 |
 | 3.2.0 | 2.3.0 | 3.0.2 |
