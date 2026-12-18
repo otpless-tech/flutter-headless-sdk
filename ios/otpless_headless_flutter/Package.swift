@@ -13,7 +13,7 @@ import PackageDescription
 let package = Package(
     name: "otpless_headless_flutter",
     platforms: [
-        .iOS(.v13)
+        .iOS(.v15)
     ],
     products: [
         // Flutter requires the library product to spell the plugin name with
@@ -29,12 +29,11 @@ let package = Package(
         // package, which is what makes the relative path resolve; the path is
         // only valid inside a Flutter build, not a bare `swift build`.
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
-        // Mirrors the podspec's exact pin on `OtplessBM/Core`. SPM has no
-        // subspecs: upstream exposes the whole module as one `OtplessBM`
-        // product, so there is nothing narrower to depend on here.
+        // OtplessBM 4.0.0: the prebuilt binary from the -release repo.
+        // Core only; Facebook / Google add-ons are separate products, not needed by the plugin.
         .package(
-            url: "https://github.com/otpless-tech/otpless-headless-iOS-sdk.git",
-            exact: "3.1.1"
+            url: "https://github.com/otpless-tech/otpless-headless-iOS-sdk-release",
+            exact: "4.0.0"
         ),
     ],
     targets: [
@@ -47,7 +46,7 @@ let package = Package(
                 ),
                 .product(
                     name: "OtplessBM",
-                    package: "otpless-headless-iOS-sdk"
+                    package: "otpless-headless-iOS-sdk-release"
                 ),
             ]
         ),

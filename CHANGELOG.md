@@ -1,3 +1,12 @@
+## 3.4.0 (18th December 2026)
+### Changes
+- **iOS (Swift Package Manager): uses OtplessBM 4.0.0**, the prebuilt static binary from [otpless-headless-iOS-sdk-release](https://github.com/otpless-tech/otpless-headless-iOS-sdk-release), instead of the previous source package. OtplessEventIO is built into the binary and is no longer a separate dependency. The SDK, including the plugin, adds about 1.4 MB to the app, down from about 2.4 MB before.
+- **iOS (Swift Package Manager): requires iOS 15.0+ and Xcode 26.6+.** Apps on Swift Package Manager with a lower deployment target must raise it to 15.0.
+- **iOS (Swift Package Manager): native Google / Facebook login now needs the OTPLESS add-on products.** Add `OtplessBMGoogle` and/or `OtplessBMFacebook` from `otpless-headless-iOS-sdk-release` to your Runner target. Adding the Google or Facebook SDK by itself no longer enables native login. See [Google and Facebook channels on SPM](README.md#google-and-facebook-channels-on-spm).
+- The wrapper-attribution token follows the bump: telemetry now reports `flutter-android-3.4.0` / `flutter-ios-3.4.0`.
+
+No Dart API changes. CocoaPods doesn't get OtplessBM 4.0.0 yet; use Swift Package Manager for it. Android is unchanged (`otpless-headless-sdk 2.4.0`).
+
 ## 3.3.1 (27th November 2026)
 ### Fixes
 - **iOS: response callbacks lost in apps with more than one Flutter engine.** The plugin kept its method channel in a process-wide singleton, so every engine that registered the plugin (for example a background or add-to-app engine) replaced it. SDK responses such as `ONETAP` were then sent to the last engine to register, which has no OTPLESS callback handler, and were dropped with "method not implemented", even though authentication had succeeded natively. Each plugin instance now sends responses through its own engine's channel, and `start` / `startOnetap` rebind the native response delegate, so responses go to the engine that started the request. Android was not affected.

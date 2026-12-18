@@ -24,13 +24,14 @@ flutter pub get
 
 ## Toolchain requirements (2.0.0+)
 
-The underlying native SDKs (`otpless-headless-sdk 2.4.0`, `OtplessBM/Core 3.1.1` as of plugin 3.3.1) pull in transitive dependencies that require newer toolchains than the pre-2.0 releases needed:
+The underlying native SDKs (as of plugin 3.4.0: `otpless-headless-sdk 2.4.0` on Android, `OtplessBM 4.0.0` on iOS via Swift Package Manager) pull in transitive dependencies that require newer toolchains than the pre-2.0 releases needed:
 
 - **Android**: Android Gradle Plugin **8.9.1+** and `compileSdkVersion` **36+**. The Android SDK transitively depends on `androidx.core:core:1.18.0`, which enforces this minimum. Update `android/settings.gradle` and `android/app/build.gradle` in your consuming app accordingly.
-- **iOS**: deployment target **13.0+** (unchanged). Both CocoaPods and Swift Package Manager are supported from plugin 3.1.0 — see [iOS dependency managers](#ios-dependency-managers-cocoapods-and-swift-package-manager). On CocoaPods, if you use `OtplessChannelType.GOOGLE_SDK` or `FACEBOOK_SDK`, add the matching subspec (`OtplessBM/GoogleSupport`, `OtplessBM/FacebookSupport`) to your `ios/Podfile`.
+- **iOS**: use **Swift Package Manager** (recommended): from plugin 3.4.0 it uses the OtplessBM 4.0.0 binary (about 1.3 MB, iOS **15.0+**, Xcode **26.6+**). CocoaPods still works but **stays on the previous, larger iOS SDK** for now, so move your app to Swift Package Manager to get 4.0.0. Both CocoaPods and Swift Package Manager are supported from plugin 3.1.0 — see [iOS dependency managers](#ios-dependency-managers-cocoapods-and-swift-package-manager). On CocoaPods, if you use `OtplessChannelType.GOOGLE_SDK` or `FACEBOOK_SDK`, add the matching subspec (`OtplessBM/GoogleSupport`, `OtplessBM/FacebookSupport`) to your `ios/Podfile`.
 
-| Plugin | Android `otpless-headless-sdk` | iOS `OtplessBM/Core` |
+| Plugin | Android `otpless-headless-sdk` | iOS `OtplessBM` |
 |---|---|---|
+| 3.4.0 | 2.4.0 | 4.0.0 (Swift Package Manager) |
 | 3.3.1 | 2.4.0 | 3.1.1 |
 | 3.3.0 | 2.4.0 | 3.1.1 |
 | 3.2.0 | 2.3.0 | 3.0.2 |
@@ -43,8 +44,8 @@ The underlying native SDKs (`otpless-headless-sdk 2.4.0`, `OtplessBM/Core 3.1.1`
 
 From plugin **3.1.0** the iOS side ships both a podspec and a Swift package, so either dependency manager works. You do not need to choose explicitly: Flutter uses whichever your app is set up for.
 
-- **CocoaPods** — nothing to do. This is still the default for most Flutter apps.
-- **Swift Package Manager** — requires **Flutter 3.44+**, where SPM is enabled by default. On older versions that support it, enable with `flutter config --enable-swift-package-manager`. Verified on Flutter 3.47.6 with Xcode 26.6.
+- **CocoaPods** — still works, but stays on the previous iOS SDK; we recommend Swift Package Manager.
+- **Swift Package Manager** — requires **Flutter 3.44+**, where SPM is enabled by default. On older versions that support it, enable with `flutter config --enable-swift-package-manager`. From plugin 3.4.0 it uses OtplessBM 4.0.0, a prebuilt static binary from [otpless-headless-iOS-sdk-release](https://github.com/otpless-tech/otpless-headless-iOS-sdk-release) (about 1.3 MB in your app, OtplessEventIO built in), which needs iOS 15.0+ and Xcode 26.6+. Verified on Flutter 3.47.9 with Xcode 27.2.
 
 CocoaPods support in Flutter is in maintenance mode until 2 December 2026, so moving to SPM is the forward path even though both work today.
 
@@ -52,7 +53,16 @@ CocoaPods support in Flutter is in maintenance mode until 2 December 2026, so mo
 
 ### Google and Facebook channels on SPM
 
-Swift packages have no equivalent of a CocoaPods subspec. Under SPM the plugin depends on the single `OtplessBM` product, and the `OtplessBM/GoogleSupport` and `OtplessBM/FacebookSupport` subspecs are **not available**. If your app uses `OtplessChannelType.GOOGLE_SDK` or `FACEBOOK_SDK` on an SPM project, add the Google or Facebook SDK to your app target yourself; the rest of the plugin is unaffected. CocoaPods users should keep using the subspecs as before.
+Swift packages have no equivalent of a CocoaPods subspec. Under SPM the plugin depends only on the core `OtplessBM` product, so apps that don't use native Google / Facebook login don't carry those SDKs.
+
+From plugin 3.4.0 (OtplessBM 4.0.0), native Google sign-in and Facebook login on SPM need the matching OTPLESS add-on product in **your app target**. Adding the Google or Facebook SDK by itself no longer works:
+
+1. In Xcode, open `ios/Runner.xcworkspace`, select the **Runner** project → **Package Dependencies** → **+**.
+2. Enter `https://github.com/otpless-tech/otpless-headless-iOS-sdk-release`, choose **Exact Version** `4.0.0`.
+3. Add `OtplessBMGoogle` and/or `OtplessBMFacebook` to the **Runner** target. They bring in Google Sign-In / the Facebook SDK. (It is the same package the plugin uses, so there is still one OtplessBM in the app.)
+4. Add the provider keys to `ios/Runner/Info.plist`: for Google, `GIDClientID` and the reversed client ID as a URL scheme; for Facebook, `FacebookAppID`, `FacebookClientToken`, `FacebookDisplayName`, the `fb<APP_ID>` URL scheme and `fbapi` in `LSApplicationQueriesSchemes` (details in the [OTPLESS iOS SDK login guide](https://otpless.com/docs/frontend-sdks/app-sdks/ios/new/references/sdklogin)). For Facebook, also add the `registerFBApp` calls (see [Facebook SDK](#facebook-sdk-only-if-using-facebook_sdk-channel)).
+
+Native login also needs Google / Facebook enabled for your app in the OTPLESS dashboard. Without the add-on or that setting, `GOOGLE_SDK` / `FACEBOOK_SDK` use the web login flow instead. CocoaPods users keep using the subspecs as before.
 
 ## Platform support matrix
 
@@ -378,7 +388,7 @@ func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>)
 
 Add `OtplessBM/FacebookSupport` subspec to `ios/Podfile`. Then wire it up in `AppDelegate.swift`:
 
-> **Swift Package Manager:** this subspec is CocoaPods-only. On an SPM project, add `FBSDKCoreKit` and `FBSDKLoginKit` to your app target directly — see [Google and Facebook channels on SPM](#google-and-facebook-channels-on-spm).
+> **Swift Package Manager:** this subspec is CocoaPods-only. On an SPM project (plugin 3.4.0+), add the `OtplessBMFacebook` product from `otpless-headless-iOS-sdk-release` to your Runner target instead — see [Google and Facebook channels on SPM](#google-and-facebook-channels-on-spm). The `registerFBApp` calls below are the same.
 
 ```swift
 override func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
