@@ -77,7 +77,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/otpless-tech/otpless-headless-iOS-sdk-release",
       "state" : {
-        "revision" : "a92905f32b5370dfb41400b048a6ac1af2917fb7",
+        "revision" : "d7b3749eb0deaafae29294b4c4e53d156e768267",
         "version" : "4.0.0"
       }
     },
