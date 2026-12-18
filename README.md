@@ -27,7 +27,7 @@ flutter pub get
 The underlying native SDKs (as of plugin 3.4.0: `otpless-headless-sdk 2.4.0` on Android, `OtplessBM 4.0.0` on iOS via Swift Package Manager) pull in transitive dependencies that require newer toolchains than the pre-2.0 releases needed:
 
 - **Android**: Android Gradle Plugin **8.9.1+** and `compileSdkVersion` **36+**. The Android SDK transitively depends on `androidx.core:core:1.18.0`, which enforces this minimum. Update `android/settings.gradle` and `android/app/build.gradle` in your consuming app accordingly.
-- **iOS**: use **Swift Package Manager** (recommended): from plugin 3.4.0 it uses the OtplessBM 4.0.0 binary (about 1 MB, iOS **15.0+**, Xcode **26.6+**). CocoaPods still works but **stays on the previous, larger iOS SDK** for now, so move your app to Swift Package Manager to get 4.0.0. Both CocoaPods and Swift Package Manager are supported from plugin 3.1.0 — see [iOS dependency managers](#ios-dependency-managers-cocoapods-and-swift-package-manager). On CocoaPods, if you use `OtplessChannelType.GOOGLE_SDK` or `FACEBOOK_SDK`, add the matching subspec (`OtplessBM/GoogleSupport`, `OtplessBM/FacebookSupport`) to your `ios/Podfile`.
+- **iOS**: use **Swift Package Manager** (recommended): from plugin 3.4.0 it uses the OtplessBM 4.0.0 binary (about 1.3 MB, iOS **15.0+**, Xcode **26.6+**). CocoaPods still works but **stays on the previous, larger iOS SDK** for now, so move your app to Swift Package Manager to get 4.0.0. Both CocoaPods and Swift Package Manager are supported from plugin 3.1.0 — see [iOS dependency managers](#ios-dependency-managers-cocoapods-and-swift-package-manager). On CocoaPods, if you use `OtplessChannelType.GOOGLE_SDK` or `FACEBOOK_SDK`, add the matching subspec (`OtplessBM/GoogleSupport`, `OtplessBM/FacebookSupport`) to your `ios/Podfile`.
 
 | Plugin | Android `otpless-headless-sdk` | iOS `OtplessBM` |
 |---|---|---|
@@ -45,7 +45,7 @@ The underlying native SDKs (as of plugin 3.4.0: `otpless-headless-sdk 2.4.0` on 
 From plugin **3.1.0** the iOS side ships both a podspec and a Swift package, so either dependency manager works. You do not need to choose explicitly: Flutter uses whichever your app is set up for.
 
 - **CocoaPods** — still works, but stays on the previous iOS SDK; we recommend Swift Package Manager.
-- **Swift Package Manager** — requires **Flutter 3.44+**, where SPM is enabled by default. On older versions that support it, enable with `flutter config --enable-swift-package-manager`. From plugin 3.4.0 it uses OtplessBM 4.0.0, a prebuilt static binary from [otpless-headless-iOS-sdk-release](https://github.com/otpless-tech/otpless-headless-iOS-sdk-release) (about 1 MB in your app, OtplessEventIO built in), which needs iOS 15.0+ and Xcode 26.6+. Verified on Flutter 3.47.9 with Xcode 27.2.
+- **Swift Package Manager** — requires **Flutter 3.44+**, where SPM is enabled by default. On older versions that support it, enable with `flutter config --enable-swift-package-manager`. From plugin 3.4.0 it uses OtplessBM 4.0.0, a prebuilt static binary from [otpless-headless-iOS-sdk-release](https://github.com/otpless-tech/otpless-headless-iOS-sdk-release) (about 1.3 MB in your app, OtplessEventIO built in), which needs iOS 15.0+ and Xcode 26.6+. Verified on Flutter 3.47.9 with Xcode 27.2.
 
 CocoaPods support in Flutter is in maintenance mode until 2 December 2026, so moving to SPM is the forward path even though both work today.
 

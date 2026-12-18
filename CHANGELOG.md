@@ -1,6 +1,6 @@
 ## 3.4.0 (18th December 2026)
 ### Changes
-- **iOS (Swift Package Manager): uses OtplessBM 4.0.0**, the prebuilt static binary from [otpless-headless-iOS-sdk-release](https://github.com/otpless-tech/otpless-headless-iOS-sdk-release), instead of the previous source package. OtplessEventIO is built into the binary and is no longer a separate dependency. The SDK adds about 1 MB to the app, down from about 1.9 MB before.
+- **iOS (Swift Package Manager): uses OtplessBM 4.0.0**, the prebuilt static binary from [otpless-headless-iOS-sdk-release](https://github.com/otpless-tech/otpless-headless-iOS-sdk-release), instead of the previous source package. OtplessEventIO is built into the binary and is no longer a separate dependency. The SDK, including the plugin, adds about 1.4 MB to the app, down from about 2.4 MB before.
 - **iOS (Swift Package Manager): requires iOS 15.0+ and Xcode 26.6+.** Apps on Swift Package Manager with a lower deployment target must raise it to 15.0.
 - **iOS (Swift Package Manager): native Google / Facebook login now needs the OTPLESS add-on products.** Add `OtplessBMGoogle` and/or `OtplessBMFacebook` from `otpless-headless-iOS-sdk-release` to your Runner target. Adding the Google or Facebook SDK by itself no longer enables native login. See [Google and Facebook channels on SPM](README.md#google-and-facebook-channels-on-spm).
 - The wrapper-attribution token follows the bump: telemetry now reports `flutter-android-3.4.0` / `flutter-ios-3.4.0`.
