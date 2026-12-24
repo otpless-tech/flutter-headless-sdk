@@ -1,3 +1,17 @@
+## 3.4.1 (28th December 2026)
+### Fixes
+- **iOS (Swift Package Manager): works with Facebook SDK 17, 18 and 19.** Bumps `OtplessBM` `4.0.0` → `4.0.1`. With 3.4.0, apps that also need Facebook SDK 18 or 19 (for example through `facebook_app_events`) failed with "Dependencies could not be resolved", even without Facebook login through OTPLESS.
+- **iOS (Swift Package Manager): works with Google Sign-In 9 and 10**, and with Firebase 13. With 3.4.0, apps using Firebase 13 or Google Sign-In 10 failed to resolve in the same way.
+
+### Notes
+- **Use Facebook SDK 19.1.0 or newer if you are on 18.1.0 or later.** Facebook SDK 18.1.0 to 19.0.1 has a bug, fixed by Facebook in 19.1.0, that can stop an app from launching on iOS 17 and 18 after an App Store update ([facebook-ios-sdk #3997](https://github.com/meta/facebook-ios-sdk/issues/3997)). Check the `facebook-ios-sdk` version in your app's `Package.resolved`.
+
+### Changes
+- If you added `OtplessBMGoogle` or `OtplessBMFacebook` to your Runner target, change the exact version of `otpless-headless-iOS-sdk-release` in Xcode from `4.0.0` to `4.0.1`. It must match the version the plugin uses.
+- The wrapper-attribution token follows the bump: telemetry now reports `flutter-android-3.4.1` / `flutter-ios-3.4.1`.
+
+No Dart API changes. CocoaPods and Android are unchanged (`OtplessBM/Core 3.1.1`, `otpless-headless-sdk 2.4.0`).
+
 ## 3.4.0 (18th December 2026)
 ### Changes
 - **iOS (Swift Package Manager): uses OtplessBM 4.0.0**, the prebuilt static binary from [otpless-headless-iOS-sdk-release](https://github.com/otpless-tech/otpless-headless-iOS-sdk-release), instead of the previous source package. OtplessEventIO is built into the binary and is no longer a separate dependency. The SDK, including the plugin, adds about 1.4 MB to the app, down from about 2.4 MB before.

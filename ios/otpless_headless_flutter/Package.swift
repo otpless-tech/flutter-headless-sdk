@@ -29,11 +29,11 @@ let package = Package(
         // package, which is what makes the relative path resolve; the path is
         // only valid inside a Flutter build, not a bare `swift build`.
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
-        // OtplessBM 4.0.0: the prebuilt binary from the -release repo.
+        // OtplessBM 4.0.1: the prebuilt binary from the -release repo.
         // Core only; Facebook / Google add-ons are separate products, not needed by the plugin.
         .package(
             url: "https://github.com/otpless-tech/otpless-headless-iOS-sdk-release",
-            exact: "4.0.0"
+            exact: "4.0.1"
         ),
     ],
     targets: [
