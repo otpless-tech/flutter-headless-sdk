@@ -24,13 +24,14 @@ flutter pub get
 
 ## Toolchain requirements (2.0.0+)
 
-The underlying native SDKs (as of plugin 3.4.0: `otpless-headless-sdk 2.4.0` on Android, `OtplessBM 4.0.0` on iOS via Swift Package Manager) pull in transitive dependencies that require newer toolchains than the pre-2.0 releases needed:
+The underlying native SDKs (as of plugin 3.4.1: `otpless-headless-sdk 2.4.0` on Android, `OtplessBM 4.0.1` on iOS via Swift Package Manager) pull in transitive dependencies that require newer toolchains than the pre-2.0 releases needed:
 
 - **Android**: Android Gradle Plugin **8.9.1+** and `compileSdkVersion` **36+**. The Android SDK transitively depends on `androidx.core:core:1.18.0`, which enforces this minimum. Update `android/settings.gradle` and `android/app/build.gradle` in your consuming app accordingly.
 - **iOS**: use **Swift Package Manager** (recommended): from plugin 3.4.0 it uses the OtplessBM 4.0.0 binary (about 1.3 MB, iOS **15.0+**, Xcode **26.6+**). CocoaPods still works but **stays on the previous, larger iOS SDK** for now, so move your app to Swift Package Manager to get 4.0.0. Both CocoaPods and Swift Package Manager are supported from plugin 3.1.0 — see [iOS dependency managers](#ios-dependency-managers-cocoapods-and-swift-package-manager). On CocoaPods, if you use `OtplessChannelType.GOOGLE_SDK` or `FACEBOOK_SDK`, add the matching subspec (`OtplessBM/GoogleSupport`, `OtplessBM/FacebookSupport`) to your `ios/Podfile`.
 
 | Plugin | Android `otpless-headless-sdk` | iOS `OtplessBM` |
 |---|---|---|
+| 3.4.1 | 2.4.0 | 4.0.1 (Swift Package Manager) |
 | 3.4.0 | 2.4.0 | 4.0.0 (Swift Package Manager) |
 | 3.3.1 | 2.4.0 | 3.1.1 |
 | 3.3.0 | 2.4.0 | 3.1.1 |
@@ -58,9 +59,11 @@ Swift packages have no equivalent of a CocoaPods subspec. Under SPM the plugin d
 From plugin 3.4.0 (OtplessBM 4.0.0), native Google sign-in and Facebook login on SPM need the matching OTPLESS add-on product in **your app target**. Adding the Google or Facebook SDK by itself no longer works:
 
 1. In Xcode, open `ios/Runner.xcworkspace`, select the **Runner** project → **Package Dependencies** → **+**.
-2. Enter `https://github.com/otpless-tech/otpless-headless-iOS-sdk-release`, choose **Exact Version** `4.0.0`.
+2. Enter `https://github.com/otpless-tech/otpless-headless-iOS-sdk-release`, choose **Exact Version** `4.0.1` (it must match the version your plugin uses: plugin 3.4.0 needs `4.0.0`).
 3. Add `OtplessBMGoogle` and/or `OtplessBMFacebook` to the **Runner** target. They bring in Google Sign-In / the Facebook SDK. (It is the same package the plugin uses, so there is still one OtplessBM in the app.)
 4. Add the provider keys to `ios/Runner/Info.plist`: for Google, `GIDClientID` and the reversed client ID as a URL scheme; for Facebook, `FacebookAppID`, `FacebookClientToken`, `FacebookDisplayName`, the `fb<APP_ID>` URL scheme and `fbapi` in `LSApplicationQueriesSchemes` (details in the [OTPLESS iOS SDK login guide](https://otpless.com/docs/frontend-sdks/app-sdks/ios/new/references/sdklogin)). For Facebook, also add the `registerFBApp` calls (see [Facebook SDK](#facebook-sdk-only-if-using-facebook_sdk-channel)).
+
+> **Facebook SDK version:** plugin 3.4.1 (OtplessBM 4.0.1) works with Facebook SDK 17, 18 and 19. **Use Facebook SDK 19.1.0 or newer if you are on 18.1.0 or later.** Facebook SDK 18.1.0 to 19.0.1 has a bug, fixed by Facebook in 19.1.0, that can stop an app from launching on iOS 17 and 18 after an App Store update ([facebook-ios-sdk #3997](https://github.com/meta/facebook-ios-sdk/issues/3997)). Check the `facebook-ios-sdk` version in your app's `Package.resolved`.
 
 Native login also needs Google / Facebook enabled for your app in the OTPLESS dashboard. Without the add-on or that setting, `GOOGLE_SDK` / `FACEBOOK_SDK` use the web login flow instead. CocoaPods users keep using the subspecs as before.
 
